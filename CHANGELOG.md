@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.0
+
+* **Added `LICENSE`** (MIT for code, CC BY 4.0 for prose), including what it does
+  not cover: the bundled example is synthetic, and case material stays with its
+  owners.
+* **Added `QUICKSTART.md`**: six commands for a 10-minute budget plus a
+  symptom-to-reference table; `SKILL.md` points at it first.
+* **Added a second demonstration** (`evaluation/case2_missing_data/`): a note
+  whose declared training split is never shipped. The baseline restates both
+  parameters and calls the run successful; the Skill registers two missing
+  inputs, marks both claims uncheckable, and returns `partial`.
+* **Added the boundary statement** (`SKILL.md`, "What this cannot catch"): a
+  post-hoc tolerance, a plausible but wrong attribution, a misread claim with a
+  real anchor, a coincidental match, an over-confident under-specified case.
+* **Added an idempotency test**: identical inputs emit a byte-identical result.
+* **Published** at https://github.com/yangpei401-commits/paper-repro-verifier;
+  verified readable without a token.
+
+
 ## 1.1.0
 
 * **Added an evaluation** (`evaluation/`): the bundled example is run twice, once
