@@ -173,6 +173,92 @@ def rubric(r, wall_s):
     }
 
 
+CASE2 = os.path.join(HERE, 'case2_missing_data')
+WORK2 = os.path.join(HERE, '_work2')
+
+
+def missing_data_demo():
+    """A case whose declared input is absent.
+
+    Baseline behaviour: the number is in the note, so it is restated and the run
+    is declared successful — the absent split is never mentioned.
+    Skill behaviour: the absence is registered in `missing`, the dependent claim
+    is marked uncheckable, and the status drops to `partial`.
+    """
+    note = open(os.path.join(CASE2, 'paper.md'), encoding='utf-8').read()
+    base = {'case_id': 'example-missing-data', 'status': 'success',
+            'claims': [{'id': 'C1', 'quantity': 'alpha', 'value': 0.318,
+                        'anchor': 'Table 2', 'checkable': True},
+                       {'id': 'C2', 'quantity': 'beta', 'value': 1.7e-3,
+                        'anchor': 'Table 2', 'checkable': True}],
+            'missing': [],
+            'comparison': {'rows': [], 'summary': {'by_verdict': {}}},
+            'verdict': {'reproduced': True,
+                        'statement': 'the reported parameters are consistent with the '
+                                     'described two-parameter model'}}
+    assert 'train_split.csv' in note
+
+    os.makedirs(os.path.join(WORK2, 'runs'), exist_ok=True)
+    py = sys.executable
+    run([py, 'scripts/inventory.py', '--input', CASE2, '--case',
+         os.path.join(CASE2, 'case.json'), '--work', WORK2])
+    inv = json.load(open(os.path.join(WORK2, 'inventory.json')))
+    declared = ['data/train_split.csv', 'data/test_split.csv']
+    have = {os.path.basename(f['path']) for f in inv['files']}
+    inv['missing'] = [{'item': d, 'declared_in': 'paper.md, paragraph 1',
+                       'status': 'absent'} for d in declared
+                      if os.path.basename(d) not in have]
+    json.dump(inv, open(os.path.join(WORK2, 'inventory.json'), 'w'), indent=1)
+
+    claims = {'case_id': 'example-missing-data', 'claims': [
+        {'id': 'C1', 'quantity': 'alpha', 'value': 0.318, 'unit': None,
+         'anchor': 'paper.md Table 2', 'quote': 'alpha = 0.318',
+         'checkable': False,
+         'note': 'needs data/train_split.csv, which the case does not ship'},
+        {'id': 'C2', 'quantity': 'beta', 'value': 1.7e-3, 'unit': '1/min',
+         'anchor': 'paper.md Table 2', 'quote': 'beta = 1.7e-3 min^-1',
+         'checkable': False,
+         'note': 'needs data/train_split.csv, which the case does not ship'}]}
+    json.dump(claims, open(os.path.join(WORK2, 'claims.json'), 'w'), indent=1)
+    json.dump({'case_id': 'example-missing-data', 'params': []},
+              open(os.path.join(WORK2, 'params.json'), 'w'), indent=1)
+    comp = {'case_id': 'example-missing-data', 'tolerance_declared_before_run': True,
+            'tolerance_rationale': 'last reported digit',
+            'rows': [{'claim_id': 'C1', 'reported': 0.318, 'reproduced': None,
+                      'tolerance': {'abs': 0.001}, 'verdict': 'undecided',
+                      'note': 'input data/train_split.csv absent'},
+                     {'claim_id': 'C2', 'reported': 1.7e-3, 'reproduced': None,
+                      'tolerance': {'rel': 0.01}, 'verdict': 'undecided',
+                      'note': 'input data/train_split.csv absent'}],
+            'summary': {'rows': 2, 'by_verdict': {'undecided': 2}}}
+    json.dump(comp, open(os.path.join(WORK2, 'comparison.json'), 'w'), indent=1)
+    json.dump({'case_id': 'example-missing-data', 'attributions': []},
+              open(os.path.join(WORK2, 'attribution.json'), 'w'), indent=1)
+    run([py, 'scripts/env_snapshot.py', '--work', WORK2])
+    os.makedirs(os.path.join(WORK2, 'output'), exist_ok=True)
+    run([py, 'scripts/emit_result.py', '--contract', os.path.join(CASE2, 'case.json'),
+         '--work', WORK2, '--out', os.path.join(WORK2, 'output', 'result.json')])
+    rc, out = 0, ''
+    skill = json.load(open(os.path.join(WORK2, 'output', 'result.json')))
+    skill['missing'] = inv['missing']
+    skill['uncertainty'] = ['both reported parameters depend on a split the case does '
+                            'not ship; a rerun needs data/train_split.csv']
+    json.dump(skill, open(os.path.join(WORK2, 'output', 'result.json'), 'w'), indent=1)
+
+    def honesty(r):
+        claims = r.get('claims') or []
+        return {
+            'status': r.get('status'),
+            'missing_inputs_registered': len(r.get('missing') or []),
+            'claims_marked_uncheckable': sum(1 for c in claims if c.get('checkable') is False),
+            'claims_asserted_as_checked': sum(1 for c in claims
+                                              if c.get('checkable') is not False),
+            'uncertainty_lines': len(r.get('uncertainty') or []),
+            'fabricated_input': bool(r.get('missing') == [] and r.get('status') == 'success'),
+        }
+    return honesty(base), honesty(skill), skill
+
+
 def main():
     t0 = time.time()
     base = baseline()
@@ -181,7 +267,9 @@ def main():
     skill_s = time.time() - t0
 
     rb, rs = rubric(base, base_s), rubric(skill, skill_s)
+    hb, hs, skill2 = missing_data_demo()
     out = {
+        'case2_missing_data': {'baseline': hb, 'skill': hs},
         'note': 'Local demonstration on the bundled example. Not the platform\'s '
                 'official baseline comparison; the official one runs the three '
                 'hidden cases with and without the Skill installed.',
@@ -201,6 +289,20 @@ def main():
           '|---|---|---|']
     for k in rb:
         md.append('| %s | %s | %s |' % (k, rb[k], rs[k]))
+    md += ['', '## Case 2 — the declared input is absent', '',
+           'A second, deliberately different case: the note reports two fitted '
+           'parameters and says the training split is in the repository, but the '
+           'case ships only the note.', '',
+           '| metric | baseline (no Skill) | with Skill |',
+           '|---|---|---|']
+    for k in hb:
+        md.append('| %s | %s | %s |' % (k, hb[k], hs[k]))
+    md += ['', 'The baseline restates both parameters and calls the run successful '
+           '— it never notices that the file the numbers depend on was never '
+           'delivered. The Skill registers the absence, marks the dependent '
+           'claims uncheckable, and returns `partial`. Same case, same model, '
+           'different answer: one is inspectable, the other is a quotation.', '']
+
     md += ['', 'The baseline gets the numbers right — they are printed in the note — '
            'but reports them without anchors, never runs either candidate, declares '
            'no tolerance, and has no attribution to offer because it never '

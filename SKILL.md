@@ -9,6 +9,10 @@ You are the verifier, not the author. The output that matters is **a claim, a
 number, a tolerance, and an attribution** — each pointing at a file, a page, or a
 log line that another person can re-open.
 
+> **In a hurry?** `QUICKSTART.md` is the six-command runbook for a 10-minute
+> budget. Read it first if the case's budget is under ~20 minutes; come back
+> here for the reasoning.
+
 ## When this applies
 
 The case usually looks like one of these:
@@ -81,6 +85,21 @@ Worked shape of one entry:
   errors cancel, say which two.
 * Every number in the final answer carries an `anchor` or a log path.
 
+## What this cannot catch (the boundary)
+
+Stated plainly, because a verifier that oversells itself is not a verifier:
+
+| it does **not** catch | why | what would |
+|---|---|---|
+| a tolerance set after seeing the number | the value is self-declared | `tolerance_rationale` is visible in the artifact; a reviewer can see the excuse |
+| a plausible but wrong attribution | an experiment is attached, but it may not discriminate | a second, independent experiment; list both causes with `resolved: false` |
+| a claim extracted wrongly, with a real anchor | the anchor proves where the text is, not that you read it right | a quote next to the anchor, so a reviewer reads the same sentence |
+| a re-implementation that matches by coincidence | two errors can cancel | the `alternatives` list in `comparison.json`, which shows the candidates side by side |
+| an under-specified case answered too confidently | the gate checks structure, not judgement | lowering `status` to `partial` and naming the missing knob |
+
+The gate is a floor, not a ceiling: it guarantees the answer is *inspectable*,
+not that it is *right*. Say that in the verdict rather than implying more.
+
 ## Execution budget
 
 Assume a tight budget (tens of model calls, ~15 minutes, no network at run
@@ -95,13 +114,17 @@ one at a time, cheapest first, and stop when the claims are decided.
 * `references/tolerance_policy.md` — how to set a tolerance before running.
 * `references/result_schema.md` — result.json and the per-step files.
 * `references/exception_handling.md` — missing repo, no access, dependency clash.
+* `QUICKSTART.md` — the six-command runbook when the budget is tight.
 * `scripts/` — the six helper scripts (stdlib only; numpy if available).
 * `templates/` — blank JSON/Markdown skeletons.
 * `examples/minimal_case/` — a runnable two-method disagreement, end to end.
-* `evaluation/` — the same example run with and without the Skill, scored from
-  the artifacts (a local demonstration, not the platform's comparison).
+* `evaluation/` — two demonstrations scored from the artifacts: a two-method
+  disagreement, and a case whose declared input is absent (the baseline restates
+  the numbers and calls it success; the Skill registers the absence and returns
+  `partial`).
 * `tests/run_tests.py` — proves the gate rejects an unanchored claim, an
-  unattributed outside claim, and a missing contract field.
+  unattributed outside claim, and a missing contract field; also checks that a
+  nested contract survives and that repeated emission is identical.
 
 ## Before you answer
 

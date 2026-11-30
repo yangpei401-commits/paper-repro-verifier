@@ -1,0 +1,50 @@
+MIT License (code) · CC BY 4.0 (text)
+
+Copyright (c) 2026 the authors of this skill package
+
+----------------------------------------------------------------------
+CODE — MIT
+----------------------------------------------------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+TEXT — Creative Commons Attribution 4.0 International
+----------------------------------------------------------------------
+
+SKILL.md, README.md, CHANGELOG.md, QUICKSTART.md, and everything under
+references/, templates/ and evaluation/*.md are licensed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt the material for any purpose, provided you
+give appropriate credit, link to the licence, and indicate whether changes
+were made.
+
+----------------------------------------------------------------------
+WHAT THIS DOES NOT COVER
+----------------------------------------------------------------------
+
+The bundled example (`examples/minimal_case/`) is synthetic: the note, the
+data and both methods were written for this package. It contains no
+third-party figures, text or data.
+
+A reproduction performed with this skill operates on the case's own material;
+the rights in that material stay with its owners. Results produced by the
+skill are the user's to publish, with the caveat that the source paper's
+licence may govern derived tables.

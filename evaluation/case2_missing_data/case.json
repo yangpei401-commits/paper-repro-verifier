@@ -1,0 +1,6 @@
+{
+ "case_id": "example-missing-data",
+ "output_contract": ["case_id", "status", "claims", "parameters", "environment",
+                     "comparison", "attribution", "verdict", "uncertainty", "missing"],
+ "resources": ["paper.md"]
+}

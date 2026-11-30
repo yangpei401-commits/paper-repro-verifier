@@ -101,6 +101,27 @@ def main():
         if not ok:
             fails += 1
             print('    got', json.dumps(r)[:200])
+        # idempotency: the same inputs must give a byte-identical result
+        work2 = os.path.join(tmp, 'work_idem')
+        os.makedirs(os.path.join(work2, 'runs'), exist_ok=True)
+        json.dump({'case_id': 'gate-test', 'claims': BASE['claims']},
+                  open(os.path.join(work2, 'claims.json'), 'w'))
+        json.dump({'rows': BASE['comparison']['rows'],
+                   'summary': {'by_verdict': {'outside': 1}}},
+                  open(os.path.join(work2, 'comparison.json'), 'w'))
+        json.dump({'attributions': BASE['attribution']},
+                  open(os.path.join(work2, 'attribution.json'), 'w'))
+        outs = []
+        for i in (1, 2):
+            path = os.path.join(tmp, 'idem_%d.json' % i)
+            rc, out = run([sys.executable, EMIT, '--contract', contract_path,
+                           '--work', work2, '--out', path])
+            outs.append(open(path, encoding='utf-8').read())
+        same = outs[0] == outs[1]
+        print('%-46s %s' % ('repeated emission is identical', 'PASS' if same else 'FAIL'))
+        if not same:
+            fails += 1
+
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

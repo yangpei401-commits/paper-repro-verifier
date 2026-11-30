@@ -40,6 +40,7 @@ attribution, whose claim has no anchor, or whose contract field is missing.
 
 ```
 SKILL.md                      what to do, in order
+QUICKSTART.md                 the six-command runbook for a 10-minute budget
 references/workflow.md        the seven steps with the JSON shapes
 references/attribution_taxonomy.md   six cause classes, each with a test
 references/tolerance_policy.md       how to declare a tolerance before running
@@ -53,10 +54,14 @@ scripts/emit_result.py        result.json in the contract's field names
 scripts/selfcheck.py          the gate: no unattributed outside claim ships
 templates/                    blank JSON/Markdown skeletons
 examples/minimal_case/        a runnable two-method disagreement, end to end
-evaluation/                   Skill vs no-Skill on the example, scored from artifacts
-tests/run_tests.py            the gate is shown to reject three bad results
+evaluation/                   two demonstrations, each scored from the artifacts:
+                              two-method disagreement, and a case whose declared
+                              input is absent
+tests/run_tests.py            6 checks: the gate rejects three bad results, a
+                              nested contract survives, emission is idempotent
 skill.json                    machine-readable manifest
 CHANGELOG.md                  what changed and which known limit it closed
+LICENSE                       MIT (code) / CC BY 4.0 (text)
 ```
 
 ## Verification
