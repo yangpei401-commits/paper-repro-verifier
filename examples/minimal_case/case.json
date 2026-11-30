@@ -1,0 +1,6 @@
+{
+ "case_id": "example-cooling",
+ "output_contract": ["case_id", "status", "claims", "parameters", "environment",
+                     "comparison", "attribution", "verdict", "uncertainty"],
+ "resources": ["paper.md", "methods.py"]
+}

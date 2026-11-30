@@ -1,0 +1,291 @@
+{
+ "note": "Local demonstration on the bundled example. Not the platform's official baseline comparison; the official one runs the three hidden cases with and without the Skill installed.",
+ "condition_a_baseline": {
+  "rubric": {
+   "claims_reported": 2,
+   "claims_with_anchor": 0,
+   "claims_checked_by_a_run": 0,
+   "tolerance_declared_before_run": false,
+   "outside_claims": 0,
+   "outside_claims_attributed": 0,
+   "contract_fields_filled": "6/9",
+   "runs_executed": 0,
+   "wall_s": 0.0,
+   "verifiable": false,
+   "attribution_complete": true
+  },
+  "result": {
+   "case_id": "example-cooling",
+   "status": "success",
+   "claims": [
+    {
+     "id": "C1",
+     "quantity": "k",
+     "value": 0.0427,
+     "unit": null,
+     "anchor": null,
+     "checkable": true
+    },
+    {
+     "id": "C2",
+     "quantity": "t_1/2",
+     "value": 16.2,
+     "unit": null,
+     "anchor": null,
+     "checkable": true
+    }
+   ],
+   "parameters": [
+    {
+     "name": "dt",
+     "value": 0.05,
+     "class": "paper_stated",
+     "anchor": null
+    }
+   ],
+   "environment": {},
+   "comparison": {
+    "tolerance_declared_before_run": false,
+    "rows": [],
+    "summary": {
+     "rows": 0,
+     "by_verdict": {}
+    }
+   },
+   "attribution": [],
+   "verdict": {
+    "reproduced": true,
+    "statement": "the values in the note are consistent with a first-order model, so the work reproduces"
+   },
+   "evidence": [],
+   "uncertainty": [],
+   "change_log": []
+  }
+ },
+ "condition_b_skill": {
+  "rubric": {
+   "claims_reported": 2,
+   "claims_with_anchor": 2,
+   "claims_checked_by_a_run": 2,
+   "tolerance_declared_before_run": true,
+   "outside_claims": 1,
+   "outside_claims_attributed": 1,
+   "contract_fields_filled": "8/9",
+   "runs_executed": 3,
+   "wall_s": 1.5,
+   "verifiable": true,
+   "attribution_complete": true
+  },
+  "result": {
+   "case_id": "example-cooling",
+   "status": "partial",
+   "claims": [
+    {
+     "id": "C1",
+     "quantity": "fitted rate constant",
+     "value": 0.0427,
+     "unit": "1/min",
+     "anchor": "paper.md Table 1 row A",
+     "quote": "k = 0.0427 min^-1",
+     "checkable": true
+    },
+    {
+     "id": "C2",
+     "quantity": "integrated half-time",
+     "value": 16.2,
+     "unit": "min",
+     "anchor": "paper.md sentence 2",
+     "quote": "t_1/2 = 16.2 min",
+     "checkable": true
+    }
+   ],
+   "parameters": [
+    {
+     "name": "dt",
+     "value": 0.05,
+     "class": "code_inferred",
+     "anchor": "paper.md last paragraph"
+    }
+   ],
+   "environment": {
+    "case_id": null,
+    "python": {
+     "python": "3.12.14",
+     "platform": "Windows-11-10.0.26200-SP0",
+     "machine": "AMD64",
+     "processor": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+     "numpy": "2.3.5",
+     "pandas": "3.0.1"
+    },
+    "cpu": {
+     "cpu_count": 20
+    },
+    "gpu": [],
+    "seed": null,
+    "env_vars": {},
+    "deviations": [],
+    "notes": [
+     "no stated version disagreed with the actual one"
+    ]
+   },
+   "comparison": {
+    "case_id": "example-cooling",
+    "tolerance_declared_before_run": true,
+    "tolerance_rationale": "last reported digit (C1); step quantisation (C2)",
+    "rows": [
+     {
+      "claim_id": "C1",
+      "reported": 0.0427,
+      "reproduced": 0.04271,
+      "tolerance": {
+       "abs": 0.0001
+      },
+      "verdict": "inside",
+      "abs_dev": 9.999999999996123e-06,
+      "rel_dev": 0.0002341920374706352
+     },
+     {
+      "claim_id": "C2",
+      "reported": 16.2,
+      "reproduced": 16.0,
+      "tolerance": {
+       "abs": 0.1
+      },
+      "verdict": "outside",
+      "abs_dev": 0.1999999999999993,
+      "rel_dev": 0.012345679012345635
+     }
+    ],
+    "alternatives": [
+     {
+      "claim_id": "C1",
+      "candidate": "method_a",
+      "value": 0.04271
+     },
+     {
+      "claim_id": "C2",
+      "candidate": "method_a",
+      "value": 16.25
+     },
+     {
+      "claim_id": "C2",
+      "candidate": "method_b_at_dt0.05",
+      "value": 16.25
+     }
+    ],
+    "summary": {
+     "rows": 2,
+     "by_verdict": {
+      "inside": 1,
+      "outside": 1
+     },
+     "all_inside": false
+    }
+   },
+   "attribution": [
+    {
+     "claim_id": "C2",
+     "cause": "implementation",
+     "hypothesis": "method B integrates at dt=2.0 min, not the stated 0.05 min",
+     "experiment": "rerun B with dt=0.05",
+     "result": "half-time becomes 16.25 min, inside the 0.1 tolerance",
+     "supports": true,
+     "resolved": true,
+     "evidence": [
+      "runs/C1-method_b-step0.05.log"
+     ]
+    }
+   ],
+   "verdict": {
+    "reproduced": false,
+    "basis": {
+     "rows": 2,
+     "by_verdict": {
+      "inside": 1,
+      "outside": 1
+     },
+     "all_inside": false
+    },
+    "statement": null
+   },
+   "uncertainty": [],
+   "runs": [
+    "C1-method_a.log",
+    "C1-method_b-step0.05.log",
+    "C1-method_b.log"
+   ],
+   "evidence": [
+    "paper.md Table 1 row A",
+    "paper.md last paragraph",
+    "paper.md sentence 2",
+    "runs/C1-method_a.log",
+    "runs/C1-method_b-step0.05.log",
+    "runs/C1-method_b.log"
+   ],
+   "change_log": []
+  },
+  "steps": [
+   {
+    "cmd": "scripts/inventory.py --input D:\\dsh work\\skillA\\package\\examples\\minimal_case --case D:\\dsh work\\skillA\\package\\examples\\minimal_case\\case.json --work D:\\dsh work\\skillA\\package\\evaluation\\_work",
+    "rc": 0,
+    "s": 0.14,
+    "out": "inventory: 6 files, 0 missing -> D:\\dsh work\\skillA\\package\\evaluation\\_work\\inventory.json"
+   },
+   {
+    "cmd": "scripts/env_snapshot.py --work D:\\dsh work\\skillA\\package\\evaluation\\_work",
+    "rc": 0,
+    "s": 0.55,
+    "out": "env: python 3.12.14, 0 deviations -> D:\\dsh work\\skillA\\package\\evaluation\\_work\\env.json"
+   },
+   {
+    "cmd": "params_table.py",
+    "rc": 0,
+    "s": 0.15,
+    "out": "params: 1 entries {'assumed': 0, 'code_inferred': 1, 'paper_stated': 0} -> D:\\dsh work\\skillA\\package\\evaluation\\_work\\params.json"
+   },
+   {
+    "cmd": "methods.py --method a --dt 0.05",
+    "rc": 0,
+    "s": 0.14,
+    "out": "{\"method\": \"a\", \"dt\": 0.05, \"k\": 0.04271, \"half_time_min\": 16.25}"
+   },
+   {
+    "cmd": "methods.py --method b --dt 2.0",
+    "rc": 0,
+    "s": 0.12,
+    "out": "{\"method\": \"b\", \"dt\": 2.0, \"k\": 0.04271, \"half_time_min\": 16.0}"
+   },
+   {
+    "cmd": "methods.py --method b --dt 0.05",
+    "rc": 0,
+    "s": 0.11,
+    "out": "{\"method\": \"b\", \"dt\": 0.05, \"k\": 0.04271, \"half_time_min\": 16.25}"
+   },
+   {
+    "cmd": "compare.py",
+    "rc": 0,
+    "s": 0.12,
+    "out": "comparison: {'inside': 1, 'outside': 1} -> D:\\dsh work\\skillA\\package\\evaluation\\_work\\comparison.json\n  C1     inside     reported=0.0427 reproduced=0.04271 dev=9.999999999996123e-06\n  C2     outside    reported=16.2 reproduced=16.0 dev=0.1999999999999993"
+   },
+   {
+    "cmd": "emit_result.py",
+    "rc": 0,
+    "s": 0.11,
+    "out": "result: status=partial, 9 contract fields, 0 gaps -> D:\\dsh work\\skillA\\package\\evaluation\\_work\\output\\result.json"
+   }
+  ]
+ },
+ "delta": {
+  "claims_reported": 0,
+  "claims_with_anchor": 2,
+  "claims_checked_by_a_run": 2,
+  "tolerance_declared_before_run": 1,
+  "outside_claims": 1,
+  "outside_claims_attributed": 1,
+  "contract_fields_filled": "6/9 -> 8/9",
+  "runs_executed": 3,
+  "wall_s": 1.5,
+  "verifiable": 1,
+  "attribution_complete": 0
+ }
+}

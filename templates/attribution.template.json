@@ -1,0 +1,15 @@
+{
+ "case_id": null,
+ "attributions": [
+  {
+   "claim_id": "C1",
+   "cause": "implementation",
+   "hypothesis": "",
+   "experiment": "",
+   "result": "",
+   "supports": null,
+   "evidence": [],
+   "resolved": true
+  }
+ ]
+}

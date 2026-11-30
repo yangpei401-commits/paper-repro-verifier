@@ -1,0 +1,37 @@
+{
+ "name": "paper-repro-verifier",
+ "version": "1.1.0",
+ "summary": "Run a paper's method, compare its reported numbers under a tolerance declared before the run, and attribute any gap to a testable cause.",
+ "entrypoints": {
+  "inventory": "scripts/inventory.py",
+  "environment": "scripts/env_snapshot.py",
+  "parameters": "scripts/params_table.py",
+  "compare": "scripts/compare.py",
+  "emit": "scripts/emit_result.py",
+  "gate": "scripts/selfcheck.py"
+ },
+ "inputs": {
+  "case_json": "case.json or the case's own input file; an `output_contract` key is honoured if present",
+  "materials": "paper text, candidate code, data files provided by the case",
+  "work_dir": "/app/work",
+  "output": "/app/output/result.json"
+ },
+ "outputs": {
+  "result": "result.json in the contract's field names, plus canonical blocks (runs, evidence, uncertainty)",
+  "intermediates": ["inventory.json", "claims.json", "params.json", "env.json", "comparison.json", "attribution.json", "runs/*.log"]
+ },
+ "requirements": {
+  "python": ">=3.9",
+  "packages": "standard library only (numpy/scipy only if the case's own code needs them)",
+  "network": "not required at run time"
+ },
+ "governance": {
+  "does_not": ["fabricate missing material", "report a paper value as a reproduced value", "attribute a cause without an experiment attached"],
+  "budget_assumption": "tens of model calls and roughly 15 minutes per case; a partial deliverable exists after step 4"
+ },
+ "verification": {
+  "tests": "tests/run_tests.py (gate rejects unanchored, unattributed and incomplete results)",
+  "demonstration": "evaluation/run_comparison.py (bundled example, Skill vs no-Skill)"
+ },
+ "license": "code MIT, text CC-BY-4.0"
+}

@@ -1,0 +1,14 @@
+{
+ "case_id": null,
+ "claims": [
+  {
+   "id": "C1",
+   "quantity": "",
+   "value": null,
+   "unit": null,
+   "anchor": "",
+   "quote": "",
+   "checkable": true
+  }
+ ]
+}

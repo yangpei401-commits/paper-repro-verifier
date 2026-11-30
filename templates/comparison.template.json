@@ -1,0 +1,17 @@
+{
+ "case_id": null,
+ "tolerance_declared_before_run": true,
+ "tolerance_rationale": "last reported digit, or the spread of repeated runs",
+ "rows": [
+  {
+   "claim_id": "C1",
+   "reported": null,
+   "reproduced": null,
+   "tolerance": {
+    "abs": null
+   },
+   "verdict": null,
+   "note": ""
+  }
+ ]
+}
