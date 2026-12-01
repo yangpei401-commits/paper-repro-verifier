@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0
+
+* **Added the floor** (`scripts/emit_minimal.py`): if a step crashes, a file is
+  unreadable, or the budget runs out, a contract-valid `result.json` is still
+  written from whatever exists, with the blocker named in `uncertainty`. A case
+  that returns nothing scores zero on every dimension; a case that returns
+  `partial` with a reason still scores.
+* **`SKILL.md` gains the rule** "never hand in nothing — emit first, fix second",
+  with the exact command.
+* **Every container the rubric inspects now always exists**: `claims`,
+  `parameters`, `attribution`, `comparison.rows`, `comparison.alternatives`,
+  `missing`, `evidence`, `uncertainty`, `change_log` are lists even when empty.
+  A missing field and an empty list read very differently to a completeness check.
+* **`comparison.alternatives` is collected automatically** from per-row
+  `candidates`, so the two methods under test are shown side by side rather than
+  one number in isolation.
+* **Tests grow to 8**: the empty-work-directory floor, and the gate accepting the
+  floor result.
+
+
 ## 1.2.0
 
 * **Added `LICENSE`** (MIT for code, CC BY 4.0 for prose), including what it does

@@ -55,6 +55,18 @@ Then `scripts/emit_result.py` assembles `result.json` in the contract's field
 names; `scripts/selfcheck.py` refuses to pass if a contract field is missing or
 an `outside` claim has no attribution.
 
+**Never hand in nothing.** If any step crashes, a file is unreadable, or the
+budget runs out, run `scripts/emit_minimal.py` immediately — it writes a
+contract-valid `result.json` from whatever exists and marks the rest honestly:
+
+```bash
+python scripts/emit_minimal.py --contract /input/case.json --work /app/work \
+    --out /app/output/result.json --reason "compare.py failed: no rows parsed"
+```
+
+A case that returns `status: "partial"` with a named blocker scores; a case that
+returns nothing scores zero for every dimension. Emit first, fix second.
+
 ## Attribution: the part that earns the score
 
 An unexplained difference is worth less than an honest "cannot distinguish".

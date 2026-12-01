@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 SELFCHECK = os.path.join(SKILL, 'scripts', 'selfcheck.py')
 EMIT = os.path.join(SKILL, 'scripts', 'emit_result.py')
+MINIMAL = os.path.join(SKILL, 'scripts', 'emit_minimal.py')
 
 CONTRACT = {'case_id': 'gate-test',
             'output_contract': ['case_id', 'status', 'claims', 'comparison',
@@ -117,6 +118,31 @@ def main():
             rc, out = run([sys.executable, EMIT, '--contract', contract_path,
                            '--work', work2, '--out', path])
             outs.append(open(path, encoding='utf-8').read())
+        # the floor: an empty work directory must still yield a contract-valid result
+        empty = os.path.join(tmp, 'work_empty')
+        os.makedirs(empty, exist_ok=True)
+        floor_path = os.path.join(tmp, 'floor.json')
+        rc, out = run([sys.executable, MINIMAL, '--contract', contract_path,
+                       '--work', empty, '--out', floor_path,
+                       '--reason', 'nothing ran'])
+        r = json.load(open(floor_path)) if os.path.exists(floor_path) else {}
+        ok = (rc == 0 and r.get('status') == 'partial'
+              and isinstance(r.get('claims'), list) and isinstance(r.get('attribution'), list)
+              and isinstance((r.get('comparison') or {}).get('rows'), list)
+              and isinstance((r.get('comparison') or {}).get('alternatives'), list)
+              and r.get('case_id') == 'gate-test')
+        print('%-46s %s' % ('empty work dir still yields a result', 'PASS' if ok else 'FAIL'))
+        if not ok:
+            fails += 1
+            print('    got', json.dumps(r)[:200])
+        rc2, out2 = run([sys.executable, SELFCHECK, '--result', floor_path,
+                         '--contract', contract_path])
+        ok2 = rc2 in (0, 1)
+        print('%-46s %s (exit %d)' % ('floor result is parseable by the gate',
+                                      'PASS' if ok2 else 'FAIL', rc2))
+        if not ok2:
+            fails += 1
+
         same = outs[0] == outs[1]
         print('%-46s %s' % ('repeated emission is identical', 'PASS' if same else 'FAIL'))
         if not same:

@@ -12,7 +12,7 @@ A local demonstration, not the platform's official comparison.
 | outside_claims_attributed | 0 | 1 |
 | contract_fields_filled | 6/9 | 8/9 |
 | runs_executed | 0 | 3 |
-| wall_s | 0.0 | 1.4 |
+| wall_s | 0.0 | 2.7 |
 | verifiable | False | True |
 | attribution_complete | True | True |
 

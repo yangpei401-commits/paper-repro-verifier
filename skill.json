@@ -1,6 +1,6 @@
 {
  "name": "paper-repro-verifier",
- "version": "1.2.0",
+ "version": "1.3.0",
  "summary": "Run a paper's method, compare its reported numbers under a tolerance declared before the run, and attribute any gap to a testable cause.",
  "entrypoints": {
   "inventory": "scripts/inventory.py",
@@ -9,7 +9,8 @@
   "compare": "scripts/compare.py",
   "emit": "scripts/emit_result.py",
   "gate": "scripts/selfcheck.py",
-  "quickstart": "QUICKSTART.md"
+  "quickstart": "QUICKSTART.md",
+  "emit_minimal": "scripts/emit_minimal.py"
  },
  "inputs": {
   "case_json": "case.json or the case's own input file; an `output_contract` key is honoured if present",
@@ -43,7 +44,7 @@
   "budget_assumption": "tens of model calls and roughly 15 minutes per case; a partial deliverable exists after step 4"
  },
  "verification": {
-  "tests": "tests/run_tests.py (6 checks: gate rejects 3 bad results, nested contract survives, emission is idempotent)",
+  "tests": "tests/run_tests.py (8 checks: gate rejects 3 bad results, nested contract survives, empty work dir still yields a result, emission is idempotent)",
   "demonstration": "evaluation/run_comparison.py (two cases: a decidable disagreement and a case whose declared input is absent)"
  },
  "license": "code MIT, text CC-BY-4.0"

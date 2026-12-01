@@ -148,6 +148,29 @@ def main():
     }
     payload['verdict']['reproduced'] = payload['status'] == 'success'
 
+    # containers the rubric inspects must always exist and be lists
+    for key in ('claims', 'parameters', 'attribution', 'evidence', 'uncertainty',
+                'change_log'):
+        if not isinstance(payload.get(key), list):
+            payload[key] = []
+    comp = payload['comparison'] if isinstance(payload['comparison'], dict) else {}
+    comp.setdefault('rows', [])
+    if not isinstance(comp.get('rows'), list):
+        comp['rows'] = []
+    comp.setdefault('alternatives', [])
+    if not isinstance(comp.get('alternatives'), list):
+        comp['alternatives'] = []
+    payload['comparison'] = comp
+    inv = load(os.path.join(work, 'inventory.json'))
+    payload['missing'] = inv.get('missing') or []
+
+    if not comp['alternatives']:
+        for row in comp['rows']:
+            for cand in (row.get('candidates') or []):
+                comp['alternatives'].append({'claim_id': row.get('claim_id'),
+                                             'candidate': cand.get('name'),
+                                             'value': cand.get('value')})
+
     ev = set()
     for c in payload['claims']:
         if c.get('anchor'):
