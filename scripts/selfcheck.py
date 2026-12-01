@@ -54,6 +54,12 @@ def main():
 
     if not r.get('environment'):
         warns.append('environment block is empty')
+    if not (r.get('claims') or []):
+        warns.append('claims is empty: an empty container is honest but scores nothing')
+    if not rows:
+        warns.append('comparison.rows is empty: no claim was actually checked')
+    if not (r.get('attribution') or []) and rows:
+        warns.append('attribution is empty while comparison rows exist')
 
     for w in warns:
         print('WARN', w)

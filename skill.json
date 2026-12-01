@@ -1,6 +1,6 @@
 {
  "name": "paper-repro-verifier",
- "version": "1.3.0",
+ "version": "1.4.0",
  "summary": "Run a paper's method, compare its reported numbers under a tolerance declared before the run, and attribute any gap to a testable cause.",
  "entrypoints": {
   "inventory": "scripts/inventory.py",

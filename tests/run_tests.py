@@ -143,6 +143,20 @@ def main():
         if not ok2:
             fails += 1
 
+        # documentation drift: every script path named in the docs must exist
+        import re
+        missing_docs = []
+        for doc in ('SKILL.md', 'QUICKSTART.md', 'README.md'):
+            text = open(os.path.join(SKILL, doc), encoding='utf-8').read()
+            for ref in set(re.findall(r'scripts/[a-z_]+\.py', text)):
+                if not os.path.exists(os.path.join(SKILL, ref)):
+                    missing_docs.append('%s -> %s' % (doc, ref))
+        print('%-46s %s' % ('documented script paths exist',
+                            'PASS' if not missing_docs else 'FAIL'))
+        if missing_docs:
+            fails += 1
+            print('   ', missing_docs)
+
         same = outs[0] == outs[1]
         print('%-46s %s' % ('repeated emission is identical', 'PASS' if same else 'FAIL'))
         if not same:

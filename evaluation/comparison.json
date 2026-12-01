@@ -30,7 +30,8 @@
    "runs_executed": 0,
    "wall_s": 0.0,
    "verifiable": false,
-   "attribution_complete": true
+   "attribution_complete": true,
+   "fallback_used": false
   },
   "result": {
    "case_id": "example-cooling",
@@ -90,9 +91,10 @@
    "outside_claims_attributed": 1,
    "contract_fields_filled": "8/9",
    "runs_executed": 3,
-   "wall_s": 2.7,
+   "wall_s": 1.7,
    "verifiable": true,
-   "attribution_complete": true
+   "attribution_complete": true,
+   "fallback_used": false
   },
   "result": {
    "case_id": "example-cooling",
@@ -247,49 +249,49 @@
    {
     "cmd": "scripts/inventory.py --input D:\\dsh work\\skillA\\submission\\examples\\minimal_case --case D:\\dsh work\\skillA\\submission\\examples\\minimal_case\\case.json --work D:\\dsh work\\skillA\\submission\\evaluation\\_work",
     "rc": 0,
-    "s": 0.3,
+    "s": 0.2,
     "out": "inventory: 6 files, 0 missing -> D:\\dsh work\\skillA\\submission\\evaluation\\_work\\inventory.json"
    },
    {
     "cmd": "scripts/env_snapshot.py --work D:\\dsh work\\skillA\\submission\\evaluation\\_work",
     "rc": 0,
-    "s": 0.99,
+    "s": 0.62,
     "out": "env: python 3.12.14, 0 deviations -> D:\\dsh work\\skillA\\submission\\evaluation\\_work\\env.json"
    },
    {
     "cmd": "params_table.py",
     "rc": 0,
-    "s": 0.24,
+    "s": 0.14,
     "out": "params: 1 entries {'assumed': 0, 'code_inferred': 1, 'paper_stated': 0} -> D:\\dsh work\\skillA\\submission\\evaluation\\_work\\params.json"
    },
    {
     "cmd": "methods.py --method a --dt 0.05",
     "rc": 0,
-    "s": 0.2,
+    "s": 0.13,
     "out": "{\"method\": \"a\", \"dt\": 0.05, \"k\": 0.04271, \"half_time_min\": 16.25}"
    },
    {
     "cmd": "methods.py --method b --dt 2.0",
     "rc": 0,
-    "s": 0.28,
+    "s": 0.13,
     "out": "{\"method\": \"b\", \"dt\": 2.0, \"k\": 0.04271, \"half_time_min\": 16.0}"
    },
    {
     "cmd": "methods.py --method b --dt 0.05",
     "rc": 0,
-    "s": 0.24,
+    "s": 0.13,
     "out": "{\"method\": \"b\", \"dt\": 0.05, \"k\": 0.04271, \"half_time_min\": 16.25}"
    },
    {
     "cmd": "compare.py",
     "rc": 0,
-    "s": 0.24,
+    "s": 0.13,
     "out": "comparison: {'inside': 1, 'outside': 1} -> D:\\dsh work\\skillA\\submission\\evaluation\\_work\\comparison.json\n  C1     inside     reported=0.0427 reproduced=0.04271 dev=9.999999999996123e-06\n  C2     outside    reported=16.2 reproduced=16.0 dev=0.1999999999999993"
    },
    {
     "cmd": "emit_result.py",
     "rc": 0,
-    "s": 0.18,
+    "s": 0.15,
     "out": "result: status=partial, 9 contract fields, 0 gaps -> D:\\dsh work\\skillA\\submission\\evaluation\\_work\\output\\result.json"
    }
   ]
@@ -303,8 +305,9 @@
   "outside_claims_attributed": 1,
   "contract_fields_filled": "6/9 -> 8/9",
   "runs_executed": 3,
-  "wall_s": 2.7,
+  "wall_s": 1.7,
   "verifiable": 1,
-  "attribution_complete": 0
+  "attribution_complete": 0,
+  "fallback_used": 0
  }
 }

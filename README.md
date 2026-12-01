@@ -46,12 +46,15 @@ references/attribution_taxonomy.md   six cause classes, each with a test
 references/tolerance_policy.md       how to declare a tolerance before running
 references/result_schema.md          result.json and the per-step files
 references/exception_handling.md     missing repo/data/compute, conflicts
+references/boundary.md               what the method cannot catch
+references/last_resort.md            emit_minimal.py, and when it is allowed
 scripts/inventory.py          hash + classify inputs, register what is absent
 scripts/env_snapshot.py       interpreter, packages, seeds, deviations from paper
 scripts/params_table.py       provenance-tagged parameter table, conflicts kept
 scripts/compare.py            deviations vs pre-declared tolerances
 scripts/emit_result.py        result.json in the contract's field names
 scripts/selfcheck.py          the gate: no unattributed outside claim ships
+scripts/emit_minimal.py       last resort: a valid result from whatever exists
 templates/                    blank JSON/Markdown skeletons
 examples/minimal_case/        a runnable two-method disagreement, end to end
 evaluation/                   two demonstrations, each scored from the artifacts:

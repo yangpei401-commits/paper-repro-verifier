@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.4.0
+
+**Why this version exists.** 1.2.0 scored 70.33 on the challenge; 1.3.0 scored
+66.00 with the same model and the same trace credit. The only behavioural change
+between them was a prominent "never hand in nothing — emit first, fix second"
+instruction, which reads to an agent as permission to settle early. 1.4.0 removes
+the incentive while keeping the safety net.
+
+* **Removed the mid-document fallback instruction.** The net is now described
+  once, at the end, as `references/last_resort.md`, with explicit preconditions:
+  a crash, lost work, or an expired budget — not a tight budget and not a hard
+  claim. Normal "one claim undecided" is served by `emit_result.py` with
+  `status: partial`, which keeps the work that was done.
+* **`selfcheck.py` now warns on empty containers** (`claims: []`, `rows: []`,
+  or rows without any attribution), so "structurally valid but empty" is visible
+  rather than silent.
+* **`SKILL.md` shortened** (8.5 KB → 6.0 KB) by moving the boundary table and the
+  fallback text into `references/`; the seven-step spine and the
+  tolerance-before-the-number rule stay in the entry document.
+* **New test: documentation drift.** Every `scripts/*.py` path named in
+  `SKILL.md`, `QUICKSTART.md` or `README.md` must exist. This caught a real
+  mismatch in the previous round.
+* **The evaluation reports `fallback_used`** for both conditions, so a
+  demonstration that leaned on the net could not be mistaken for a normal run.
+
+
 ## 1.3.0
 
 * **Added the floor** (`scripts/emit_minimal.py`): if a step crashes, a file is

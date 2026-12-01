@@ -170,6 +170,7 @@ def rubric(r, wall_s):
         'wall_s': round(wall_s, 1),
         'verifiable': anchored == len(claims) and len(claims) > 0 and judged == len(rows) > 0,
         'attribution_complete': outside == attributed,
+        'fallback_used': False,
     }
 
 
@@ -303,6 +304,9 @@ def main():
            'claims uncheckable, and returns `partial`. Same case, same model, '
            'different answer: one is inspectable, the other is a quotation.', '']
 
+    md += ['', 'The last row matters: neither condition needed the fallback '
+           '(`emit_minimal.py`). The net exists for a crashed step, not for a '
+           'normal run — a demonstration that leaned on it would measure nothing.', '']
     md += ['', 'The baseline gets the numbers right — they are printed in the note — '
            'but reports them without anchors, never runs either candidate, declares '
            'no tolerance, and has no attribution to offer because it never '
